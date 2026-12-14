@@ -15,6 +15,11 @@ streamlit run app.py
 2. Check `requirements.txt` has the scikit-learn version printed at the end of training.
 3. share.streamlit.io -> New app -> pick repo, branch, main file `app.py` -> Deploy.
 4. Paste the public URL into your submission.
+5. # Streamlit application link
+   Live Application
+   https://travel-intent-classification-hgubxs9zx5onbiqd7wsr5u.streamlit.app/
+# GitHub repository link
+https://github.com/RabiaArshad105/Travel-Intent-Classification
 
 ## Files
 - `preprocessing.py` shared text cleaning (used by training AND the app)
