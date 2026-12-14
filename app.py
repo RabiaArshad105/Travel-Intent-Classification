@@ -13,21 +13,24 @@ st.markdown('''<style>
 
 @st.cache_resource
 def load_artifacts():
-    vectorizer = joblib.load(MODEL_DIR/'tfidf_vectorizer.joblib')
-    model = joblib.load(MODEL_DIR/'best_classifier.joblib')
-    metadata = json.loads((MODEL_DIR/'model_metadata.json').read_text())
+    vectorizer = joblib.load(MODEL_DIR / 'vectorizer.joblib')
+    model = joblib.load(MODEL_DIR / 'model.joblib')
+    metadata = json.loads(
+        (MODEL_DIR / 'metadata.json').read_text()
+    )
     return vectorizer, model, metadata
 
+
 st.markdown('<div class="hero"><h1>✈️ Travel Intent AI</h1><p>Multiclass NLP system that understands travel-related requests and predicts their intent.</p></div>',unsafe_allow_html=True)
-if not (MODEL_DIR/'best_classifier.joblib').exists():
+if not (MODEL_DIR/'model.joblib').exists():
     st.error('The trained model is not available yet. Run `python train.py` in the project folder first.')
     st.stop()
 vectorizer, model, metadata = load_artifacts()
 
 c1,c2,c3 = st.columns(3)
-c1.metric('Intent categories',metadata['intent_classes'])
-c2.metric('Training examples',f"{metadata['training_samples']:,}")
-c3.metric('Selected model',metadata['best_model'])
+c1.metric('Intent categories', len(metadata['classes']))
+c2.metric('Training examples', f"{metadata['n_train']:,}")
+c3.metric('Selected model', metadata['best_model'])
 st.divider()
 st.subheader('Try the classifier')
 st.write('Enter a travel-related request below. The model will identify the most likely intent.')
